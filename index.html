@@ -1086,6 +1086,141 @@ input:checked + .anim-slider:before { transform:translateX(20px); background:#ff
 .card-wrapper.watermarked .watermark-overlay,
 .card-wrapper.watermarked .wm-alert { display:block; }
 
+/* ===== LOCKED PREVIEW OVERLAY (FREE USERS) ===== */
+.card-wrapper.locked-preview {
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.card.locked-preview {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.card-wrapper.locked-preview:hover {
+  transform: scale(var(--card-scale));
+  box-shadow: var(--shadow-xl), 0 0 0 1px rgba(0,0,0,0.08);
+}
+.card-wrapper.locked-preview .watermark-overlay,
+.card-wrapper.locked-preview .wm-alert,
+.card.locked-preview .watermark-overlay,
+.card.locked-preview .wm-alert {
+  display: none !important;
+}
+.card-lock-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background-color: rgba(10, 14, 24, 0.50);
+  background-image: repeating-linear-gradient(
+    -35deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 2px,
+    transparent 2px,
+    transparent 16px
+  );
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  z-index: 80;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.20);
+  transition: background-color 0.25s ease;
+}
+.card-lock-overlay:hover {
+  background-color: rgba(10, 14, 24, 0.58);
+}
+.card-wrapper.locked-preview .card-lock-overlay,
+.card.locked-preview .card-lock-overlay {
+  display: flex;
+}
+.lock-badge-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  color: #FCD34D;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+.lock-badge-title {
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 0.2px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+.lock-badge-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 245px;
+  line-height: 1.35;
+}
+.lock-badge-cta {
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FBBF24, #D97706);
+  color: #1A1200;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+}
+
+/* ===== PDF DOWNLOAD & LOCKED BUTTON ===== */
+.btn-pdf-download {
+  background: linear-gradient(135deg, var(--danger), #c0392b);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(232, 57, 76, 0.3);
+}
+.btn-pdf-download.btn-pdf-locked {
+  background: linear-gradient(135deg, #334155, #1E293B);
+  color: #F8FAFC;
+  border: 1.5px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+}
+.pdf-lock-pill {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.2);
+  color: #FCD34D;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.paywall-lock-notice {
+  margin: 14px auto 4px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: #FFF8E7;
+  border: 1px solid rgba(240, 165, 0, 0.35);
+  color: #7A4E00;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.4;
+}
+
 /* ===== MODALS ===== */
 .modal {
   position:fixed; inset:0;
@@ -1765,7 +1900,7 @@ input:checked + .anim-slider:before { transform:translateX(20px); background:#ff
           </div>
         </div>
 
-        <div class="card-wrapper" id="cardFront">
+        <div class="card-wrapper" id="cardFront" oncontextmenu="return !this.classList.contains('locked-preview');">
           <img src="voter-bg.png" class="card-bg">
           <div class="c-text p-epic" id="dEpic"></div>
           <div class="c-photo"><img id="dPhoto"></div>
@@ -1782,9 +1917,15 @@ input:checked + .anim-slider:before { transform:translateX(20px); background:#ff
             Remove Watermark? Buy Premium <i class="fas fa-arrow-right"></i>
             <span>इसे हटाने के लिए क्लिक करें</span>
           </div>
+          <div class="card-lock-overlay" data-html2canvas-ignore="true" onclick="openPaywallForLockedAction('preview')">
+            <div class="lock-badge-icon"><i class="fas fa-lock"></i></div>
+            <div class="lock-badge-title">Preview Locked</div>
+            <div class="lock-badge-sub">Upgrade to unlock full card &amp; prevent blurry preview</div>
+            <div class="lock-badge-cta"><i class="fas fa-crown"></i> Tap to View Plans</div>
+          </div>
         </div>
 
-        <div class="card-wrapper" id="cardBack">
+        <div class="card-wrapper" id="cardBack" oncontextmenu="return !this.classList.contains('locked-preview');">
           <img src="voter_back.png" class="card-bg">
           <div class="address-section">
             <div class="h-addr-label">पता:</div>
@@ -1804,6 +1945,12 @@ input:checked + .anim-slider:before { transform:translateX(20px); background:#ff
             Remove Watermark? Buy Premium <i class="fas fa-arrow-right"></i>
             <span>इसे हटाने के लिए क्लिक करें</span>
           </div>
+          <div class="card-lock-overlay" data-html2canvas-ignore="true" onclick="openPaywallForLockedAction('preview')">
+            <div class="lock-badge-icon"><i class="fas fa-lock"></i></div>
+            <div class="lock-badge-title">Back Side Locked</div>
+            <div class="lock-badge-sub">Pay first to view clear card &amp; download PDF</div>
+            <div class="lock-badge-cta"><i class="fas fa-crown"></i> Tap to View Plans</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1812,7 +1959,7 @@ input:checked + .anim-slider:before { transform:translateX(20px); background:#ff
       <button id="btnGenerateCard" class="btn btn-primary" onclick="generateAndSave()">
         <i class="fas fa-wand-magic-sparkles"></i> Generate Card
       </button>
-      <button id="dlPdfBtn" class="btn" style="background:linear-gradient(135deg,var(--danger),#c0392b); color:#fff; display:none; box-shadow:0 6px 18px rgba(232,57,76,0.3);" onclick="downloadPDF()">
+      <button id="dlPdfBtn" class="btn btn-pdf-download" style="display:none;" onclick="downloadPDF()">
         <i class="fas fa-file-pdf"></i> Download PDF
       </button>
     </div>
@@ -1895,7 +2042,7 @@ input:checked + .anim-slider:before { transform:translateX(20px); background:#ff
       <div class="preview-section" id="aadharPreviewArea" style="display:none; flex-direction:column; align-items:center; gap:20px; width:100%; margin-top:20px;">
         <span class="preview-label"><i class="fas fa-eye" style="margin-right:6px;"></i>Live Preview</span>
         
-        <div class="card" id="aadharCardFront">
+        <div class="card" id="aadharCardFront" oncontextmenu="return !this.classList.contains('locked-preview');">
           <img src="adhar_front.jpg" class="card-bg" alt="Front BG"> 
           <div class="layer">
             <div class="f-photo-box"><img id="outPhoto" src=""></div>
@@ -1911,9 +2058,15 @@ input:checked + .anim-slider:before { transform:translateX(20px); background:#ff
             Remove Watermark? Buy Premium <i class="fas fa-arrow-right"></i>
             <span>वाटरमार्क हटाने के लिए प्रीमियम खरीदें</span>
           </div>
+          <div class="card-lock-overlay" data-html2canvas-ignore="true" onclick="openPaywallForLockedAction('preview')">
+            <div class="lock-badge-icon"><i class="fas fa-lock"></i></div>
+            <div class="lock-badge-title">Preview Locked</div>
+            <div class="lock-badge-sub">Upgrade to unlock full card &amp; prevent blurry preview</div>
+            <div class="lock-badge-cta"><i class="fas fa-crown"></i> Tap to View Plans</div>
+          </div>
         </div>
 
-        <div class="card" id="aadharCardBack">
+        <div class="card" id="aadharCardBack" oncontextmenu="return !this.classList.contains('locked-preview');">
           <img src="adhar_back.jpeg" class="card-bg" alt="Back BG">
           <div class="layer">
             <div class="b-addr-box"><span id="outAddr"></span></div>
@@ -1921,6 +2074,12 @@ input:checked + .anim-slider:before { transform:translateX(20px); background:#ff
             <div class="b-num-16 custom-font" id="outNum16"></div>
           </div>
           <div class="watermark-overlay" style="color:rgba(220, 38, 38, 0.35); border-color:rgba(220, 38, 38, 0.35);">Made by Card Tool</div>
+          <div class="card-lock-overlay" data-html2canvas-ignore="true" onclick="openPaywallForLockedAction('preview')">
+            <div class="lock-badge-icon"><i class="fas fa-lock"></i></div>
+            <div class="lock-badge-title">Back Side Locked</div>
+            <div class="lock-badge-sub">Pay first to view clear card &amp; download PDF</div>
+            <div class="lock-badge-cta"><i class="fas fa-crown"></i> Tap to View Plans</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1929,7 +2088,7 @@ input:checked + .anim-slider:before { transform:translateX(20px); background:#ff
       <button id="btnGenerateAadhar" class="btn btn-primary" onclick="generateAndSaveAadhar()">
         <i class="fas fa-wand-magic-sparkles"></i> Generate Card
       </button>
-      <button id="dlAadharPdfBtn" class="btn" style="background:linear-gradient(135deg,var(--danger),#c0392b); color:#fff; display:none; box-shadow:0 6px 18px rgba(232,57,76,0.3);" onclick="downloadAadharPDF()">
+      <button id="dlAadharPdfBtn" class="btn btn-pdf-download" style="display:none;" onclick="downloadAadharPDF()">
         <i class="fas fa-file-pdf"></i> Download PDF
       </button>
     </div>
@@ -1948,6 +2107,10 @@ input:checked + .anim-slider:before { transform:translateX(20px); background:#ff
     <div class="paywall-hero"><i class="fas fa-crown"></i></div>
     <h2 class="paywall-title">Go Premium</h2>
     <p class="paywall-sub">Select a plan to unlock unlimited access</p>
+    <div id="paywallLockNotice" class="paywall-lock-notice" style="display:none;">
+      <i class="fas fa-lock"></i>
+      <span id="paywallLockNoticeText">Pay first to unlock full card preview &amp; PDF download.</span>
+    </div>
     <div id="plansContainer" class="plans-container"></div>
     <div style="position:sticky; bottom:0; padding:14px 0; background:var(--bg); border-top:1px solid var(--border); margin-top:16px;">
       <a id="payNowBtn" href="#" target="_blank" class="btn btn-primary" style="text-decoration:none; font-size:16px;">Select a Plan</a>
@@ -1974,7 +2137,51 @@ input:checked + .anim-slider:before { transform:translateX(20px); background:#ff
 <!-- SCRIPTS SECTION -->
 <script>
 window.removeWatermarkPrompt = function() {
-  document.getElementById("upgradeBtn").click();
+  window.openPaywallForLockedAction('preview');
+};
+
+window.openPaywallForLockedAction = function(source) {
+  const notice = document.getElementById("paywallLockNotice");
+  const noticeText = document.getElementById("paywallLockNoticeText");
+  if (notice && noticeText) {
+    noticeText.innerText = source === 'pdf'
+      ? "PDF download is locked. Please choose a plan and pay first to download your card."
+      : "Card preview is locked. Please choose a plan and pay first to unlock both sides & PDF download.";
+    notice.style.display = "flex";
+    window._keepPaywallNotice = true;
+  }
+  const backBtn = document.getElementById("backToTrialBtn");
+  if (backBtn) backBtn.style.display = "flex";
+  if (typeof window.showScreen === "function") {
+    window.showScreen("paywall-screen");
+  }
+};
+
+window.syncPreviewLockState = function() {
+  const isLocked = !window.isPremiumUser;
+  ["cardFront", "cardBack", "aadharCardFront", "aadharCardBack"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle("locked-preview", isLocked);
+    el.classList.remove("watermarked");
+  });
+
+  document.querySelectorAll('#aadhar-screen .watermark-overlay').forEach(el => {
+    el.style.display = 'none';
+  });
+  const aadharAlert = document.getElementById('aadharWmAlert');
+  if (aadharAlert) aadharAlert.style.display = 'none';
+
+  ["dlPdfBtn", "dlAadharPdfBtn"].forEach(id => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.classList.toggle("btn-pdf-locked", isLocked);
+    if (!btn.disabled) {
+      btn.innerHTML = isLocked
+        ? '<i class="fas fa-lock"></i> Download PDF <span class="pdf-lock-pill">Locked</span>'
+        : '<i class="fas fa-file-pdf"></i> Download PDF';
+    }
+  });
 };
 
 /* Ripple effect on primary buttons */
@@ -2053,6 +2260,7 @@ function generateCardUI(){
     const file = document.getElementById("photo").files[0];
     if(file){ const r = new FileReader(); r.onload = () => document.getElementById("dPhoto").src = r.result; r.readAsDataURL(file); }
   }
+  window.syncPreviewLockState();
   setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }), 100);
 }
 
@@ -2061,6 +2269,10 @@ document.getElementById('animToggle').addEventListener('change', () => {
 });
 
 async function downloadPDF() {
+  if (!window.isPremiumUser) {
+    window.openPaywallForLockedAction('pdf');
+    return;
+  }
   const btn = document.getElementById("dlPdfBtn");
   btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
   btn.disabled = true;
@@ -2097,6 +2309,7 @@ async function downloadPDF() {
   }
   btn.innerHTML = '<i class="fas fa-file-pdf"></i> Download PDF';
   btn.disabled = false;
+  window.syncPreviewLockState();
 }
 </script>
 
@@ -2306,15 +2519,12 @@ function filterTemplates() {
   }
 
 window.useTemplate = function(type) {
-  if (!window.isPremiumUser) {
-    window.showScreen('paywall-screen');
-    return;
-  }
   if (type === 'voter') {
     showScreen('app-screen');
   } else if (type === 'aadhar') {
     showScreen('aadhar-screen');
   }
+  window.syncPreviewLockState();
 };
 
 window.closeAadharModal = function() {
@@ -2358,13 +2568,13 @@ window.toggleMobileMenu = function() {
   window.isPremiumUser = false;
 
   const planData = [
-    { id:"days_14", duration:"14 Days", price:99,  original:149, savings:"Save ₹50",  tag:"",             recommended:false },
-    { id:"days_30", duration:"30 Days", price:199, original:299, savings:"Save ₹100", tag:"Most Popular", recommended:true  }
+    { id:"days_10", duration:"10 Days", price:99,  original:149, savings:"Save ₹50",  tag:"",             recommended:false },
+    { id:"days_21", duration:"21 Days", price:199, original:299, savings:"Save ₹100", tag:"Most Popular", recommended:true  }
   ];
 
   const planLinks = {
-    "days_14": "https://payments.cashfree.com/forms/votermaker",
-    "days_30": "https://payments.cashfree.com/forms/voterpremium179"
+    "days_10": "https://payments.cashfree.com/forms/votermaker",
+    "days_21": "https://payments.cashfree.com/forms/voterpremium179"
   };
 
   function renderPlans() {
@@ -2465,7 +2675,14 @@ window.toggleMobileMenu = function() {
     void target.offsetWidth;
     target.classList.add('screen-in');
     loader.style.display = "none";
-    if(id === "paywall-screen") renderPlans();
+    if(id === "paywall-screen") {
+      renderPlans();
+      const notice = document.getElementById("paywallLockNotice");
+      if (notice && !window._keepPaywallNotice) {
+        notice.style.display = "none";
+      }
+      window._keepPaywallNotice = false;
+    }
   };
 
   onAuthStateChanged(auth, user => {
@@ -2522,7 +2739,7 @@ window.toggleMobileMenu = function() {
           window.showScreen("pending-screen");
         } else {
           document.getElementById("subTitle").innerText = "Premium Inactive";
-          document.getElementById("subDesc").innerText  = "Upgrade to create cards";
+          document.getElementById("subDesc").innerText  = "Free Preview · Pay to unlock PDF";
           document.getElementById("timerDisplay").style.display = "none";
           document.getElementById("upgradeBtn").style.display = "flex";
           if (shouldRedirectToHome) {
@@ -2531,34 +2748,24 @@ window.toggleMobileMenu = function() {
           }
         }
 
-        // REACTIVE GENERATE BUTTON STATE
+        // REACTIVE GENERATE BUTTON STATE (free users can generate locked preview)
         const genBtn = document.getElementById("btnGenerateCard");
 
         if(genBtn) {
-            if (!window.isPremiumUser) {
-                genBtn.innerHTML = '<i class="fas fa-crown" style="color:var(--gold);"></i> Upgrade to Premium';
-                genBtn.className = 'btn btn-teal';
-                genBtn.onclick = () => window.showScreen("paywall-screen");
-            } else {
-                genBtn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> Generate Card';
-                genBtn.className = 'btn btn-primary';
-                genBtn.onclick = () => window.generateAndSave();
-            }
+            genBtn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> Generate Card';
+            genBtn.className = 'btn btn-primary';
+            genBtn.onclick = () => window.generateAndSave();
         }
 
         const genAadharBtn = document.getElementById("btnGenerateAadhar");
 
         if(genAadharBtn) {
-            if (!window.isPremiumUser) {
-                genAadharBtn.innerHTML = '<i class="fas fa-crown" style="color:var(--gold);"></i> Upgrade to Premium';
-                genAadharBtn.className = 'btn btn-teal';
-                genAadharBtn.onclick = () => window.showScreen("paywall-screen");
-            } else {
-                genAadharBtn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> Generate Card';
-                genAadharBtn.className = 'btn btn-primary';
-                genAadharBtn.onclick = () => window.generateAndSaveAadhar();
-            }
+            genAadharBtn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> Generate Card';
+            genAadharBtn.className = 'btn btn-primary';
+            genAadharBtn.onclick = () => window.generateAndSaveAadhar();
         }
+
+        window.syncPreviewLockState();
       }
     });
   }
@@ -2655,7 +2862,9 @@ window.toggleMobileMenu = function() {
   window.generateAndSave = async function() {
     if(!window.currentUserID) return;
     if (!window.isPremiumUser) {
-      window.showScreen('paywall-screen');
+      generateCardUI();
+      window.syncPreviewLockState();
+      window.showToast("Preview ready! Tap the locked preview or PDF button to unlock.", "info");
       return;
     }
     const btn = document.getElementById("btnGenerateCard");
@@ -2820,10 +3029,7 @@ window.toggleMobileMenu = function() {
     document.getElementById('aadharPreviewArea').style.display = 'flex';
     document.getElementById('dlAadharPdfBtn').style.display = 'flex';
     
-    const wm = document.querySelectorAll('#aadhar-screen .watermark-overlay');
-    const alert = document.getElementById('aadharWmAlert');
-    if(!window.isPremiumUser) { wm.forEach(e => e.style.display = 'block'); if(alert) alert.style.display = 'block'; } 
-    else { wm.forEach(e => e.style.display = 'none'); if(alert) alert.style.display = 'none'; }
+    window.syncPreviewLockState();
     
     if (window.croppedAadharPhoto) {
       document.getElementById("outPhoto").src = window.croppedAadharPhoto;
@@ -2840,7 +3046,9 @@ window.toggleMobileMenu = function() {
   window.generateAndSaveAadhar = async function() {
     if(!window.currentUserID) return;
     if (!window.isPremiumUser) {
-      window.showScreen('paywall-screen');
+      generateAadharCardUI();
+      window.syncPreviewLockState();
+      window.showToast("Preview ready! Tap the locked preview or PDF button to unlock.", "info");
       return;
     }
     const btn = document.getElementById("btnGenerateAadhar");
@@ -2885,6 +3093,10 @@ window.toggleMobileMenu = function() {
   };
 
   window.downloadAadharPDF = async function() {
+    if (!window.isPremiumUser) {
+      window.openPaywallForLockedAction('pdf');
+      return;
+    }
     const btn = document.getElementById('dlAadharPdfBtn');
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...'; btn.disabled = true;
     
@@ -2913,8 +3125,8 @@ window.toggleMobileMenu = function() {
     } catch(e) { console.error(e); window.showToast("Error generating PDF","error"); }
 
     restore(f); restore(b);
-    if(!window.isPremiumUser) document.getElementById('aadharWmAlert').style.display = 'block';
     btn.innerHTML = '<i class="fas fa-file-pdf"></i> Download PDF'; btn.disabled = false;
+    window.syncPreviewLockState();
   };
 
   ['inNum12', 'inNum16'].forEach(id => {
