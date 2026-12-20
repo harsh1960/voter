@@ -707,13 +707,230 @@ body {
 @keyframes popIn { from{transform:scale(0)} to{transform:scale(1)} }
 
 #paywall-screen .btn-primary {
-  background: linear-gradient(145deg, #0047ab 0%, #00327d 50%, #001946 100%);
+  background: linear-gradient(135deg, #0047ab 0%, #002b6b 55%, #001946 100%);
   color: #fff;
-  box-shadow: 0 6px 20px rgba(0, 50, 125, 0.25), 0 2px 4px rgba(0, 50, 125, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 50, 125, 0.3), 0 2px 6px rgba(240, 165, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 215, 110, 0.35);
+}
+#paywall-screen .btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -120%;
+  width: 65%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 238, 175, 0.28), transparent);
+  transform: skewX(-22deg);
+  animation: nyBtnShine 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes nyBtnShine {
+  0%, 55% { left: -120%; }
+  100% { left: 160%; }
 }
 #paywall-screen .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(0, 50, 125, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 30px rgba(0, 50, 125, 0.38), 0 0 0 3px rgba(240, 165, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ===== NEW YEAR OFFER STYLES ===== */
+#paywall-screen.ny-active {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(240, 165, 0, 0.16) 0%, rgba(242, 92, 30, 0.06) 32%, transparent 62%),
+    var(--bg);
+}
+#paywall-screen.ny-active .paywall-hero {
+  background: linear-gradient(145deg, #fff5d6 0%, #ffe399 100%);
+  border: 1.5px solid rgba(240, 165, 0, 0.55);
+  color: #b87300;
+  box-shadow: 0 0 0 8px rgba(240, 165, 0, 0.12), 0 0 0 16px rgba(240, 165, 0, 0.05), var(--shadow);
+  margin: 14px auto 16px;
+}
+.ny-offer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 44px auto 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f25c1e 0%, #f0a500 100%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(242, 92, 30, 0.28);
+  animation: nyPulse 2.6s ease-in-out infinite;
+}
+@keyframes nyPulse {
+  0%, 100% { box-shadow: 0 4px 14px rgba(242, 92, 30, 0.28), 0 0 0 0 rgba(240, 165, 0, 0.35); }
+  50% { box-shadow: 0 6px 18px rgba(242, 92, 30, 0.36), 0 0 0 6px rgba(240, 165, 0, 0); }
+}
+.plan-card.ny-plan-card {
+  border: 2px solid #d49400;
+  background: linear-gradient(160deg, #fffdf6 0%, #f3f7ff 52%, #e6f0ff 100%);
+  box-shadow: 0 14px 36px rgba(0, 50, 125, 0.14), 0 0 0 4px rgba(240, 165, 0, 0.14);
+  padding: 36px 20px 20px;
+  border-radius: 20px;
+}
+.plan-card.ny-plan-card:hover {
+  transform: translateY(-2px);
+  border-color: #c78500;
+  box-shadow: 0 18px 42px rgba(0, 50, 125, 0.18), 0 0 0 4px rgba(240, 165, 0, 0.22);
+}
+.ny-ribbon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #d9480f 0%, #f0a500 100%);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 0 0 12px 12px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(217, 72, 15, 0.28);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ny-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+.ny-plan-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+}
+.ny-plan-title-wrap .radio-circle {
+  margin-top: 3px;
+}
+.ny-plan-title {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 900;
+  color: #10203a;
+  line-height: 1.2;
+}
+.ny-plan-duration-sub {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  font-weight: 600;
+  margin-top: 3px;
+}
+.ny-price-block {
+  text-align: right;
+  flex-shrink: 0;
+}
+.ny-price-main {
+  font-family: var(--font-head);
+  font-size: 32px;
+  font-weight: 900;
+  color: #00327d;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+.ny-price-orig {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  text-decoration: line-through;
+  font-weight: 600;
+  margin-top: 4px;
+  display: block;
+}
+.ny-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 16px;
+  position: relative;
+  z-index: 1;
+}
+.ny-save-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--teal-pale);
+  color: var(--teal-dk);
+  border: 1px solid rgba(14, 168, 122, 0.28);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.ny-per-month-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--gold-pale);
+  color: #8a5600;
+  border: 1px solid rgba(240, 165, 0, 0.35);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.ny-features {
+  list-style: none;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px dashed rgba(0, 50, 125, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  position: relative;
+  z-index: 1;
+}
+.ny-features li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #243248;
+  text-align: left;
+}
+.ny-features li i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(14, 168, 122, 0.14);
+  color: var(--teal-dk);
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.paywall-cta-bar {
+  position: sticky;
+  bottom: 0;
+  padding: 14px 0 8px;
+  background: linear-gradient(180deg, rgba(247, 245, 242, 0) 0%, var(--bg) 22%);
+  border-top: 1px solid var(--border);
+  margin-top: 14px;
+}
+.paywall-trust-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 9px;
+}
+.paywall-trust-note i {
+  color: var(--teal);
 }
 
 /* ===== APP HEADER ===== */
@@ -2096,7 +2313,7 @@ input:checked + .anim-slider:before { transform:translateX(20px); background:#ff
 </div>
 
 <!-- PAYWALL SCREEN -->
-<div id="paywall-screen" class="auth-wrapper">
+<div id="paywall-screen" class="auth-wrapper ny-active">
   <div class="auth-box plan-mode">
     <button id="backToTrialBtn" class="back-corner-btn">
       <i class="fas fa-arrow-left"></i> Back
@@ -2104,16 +2321,23 @@ input:checked + .anim-slider:before { transform:translateX(20px); background:#ff
     <button onclick="logout()" class="logout-corner-btn" title="Logout">
       <i class="fas fa-sign-out-alt"></i> Logout
     </button>
+    <div id="nyOfferPill" class="ny-offer-pill" style="display:none;">
+      <i class="fas fa-wand-magic-sparkles"></i> New Year 2027 Special Offer
+    </div>
     <div class="paywall-hero"><i class="fas fa-crown"></i></div>
-    <h2 class="paywall-title">Go Premium</h2>
-    <p class="paywall-sub">Select a plan to unlock unlimited access</p>
+    <h2 id="paywallTitle" class="paywall-title">Go Premium</h2>
+    <p id="paywallSub" class="paywall-sub">Select a plan to unlock unlimited access</p>
     <div id="paywallLockNotice" class="paywall-lock-notice" style="display:none;">
       <i class="fas fa-lock"></i>
       <span id="paywallLockNoticeText">Pay first to unlock full card preview &amp; PDF download.</span>
     </div>
     <div id="plansContainer" class="plans-container"></div>
-    <div style="position:sticky; bottom:0; padding:14px 0; background:var(--bg); border-top:1px solid var(--border); margin-top:16px;">
-      <a id="payNowBtn" href="#" target="_blank" class="btn btn-primary" style="text-decoration:none; font-size:16px;">Select a Plan</a>
+    <div class="paywall-cta-bar">
+      <a id="payNowBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration:none; font-size:15.5px;">Select a Plan</a>
+      <div class="paywall-trust-note">
+        <i class="fas fa-shield-halved"></i>
+        <span>Secure Cashfree Payment &middot; Instant Activation</span>
+      </div>
     </div>
   </div>
 </div>
@@ -2567,43 +2791,112 @@ window.toggleMobileMenu = function() {
   window.currentUserID = null;
   window.isPremiumUser = false;
 
+  // Toggle `hidden` (true/false) below to show or hide any plan.
+  // To switch back to the 10-day & 21-day plans later, set `hidden: true` on `year_1`
+  // and `hidden: false` on `days_10` and `days_21`.
   const planData = [
-    { id:"days_10", duration:"10 Days", price:99,  original:149, savings:"Save ₹50",  tag:"",             recommended:false },
-    { id:"days_21", duration:"21 Days", price:199, original:299, savings:"Save ₹100", tag:"Most Popular", recommended:true  }
+    {
+      id: "year_1",
+      duration: "1 Year Subscription",
+      subLabel: "365 Days Unlimited Access",
+      price: 999,
+      original: 2999,
+      savings: "Save ₹2,000 · 67% OFF",
+      perMonth: "Just ₹83/month",
+      tag: "Limited Time · New Year Offer",
+      recommended: true,
+      hidden: false,
+      isNewYear: true,
+      features: [
+        "Unlimited Voter & Aadhaar card generations",
+        "Clear HD preview & instant PDF download",
+        "Full access & updates for 365 days",
+        "One-time payment · No hidden charges"
+      ]
+    },
+    { id:"days_10", duration:"10 Days", price:99,  original:149, savings:"Save ₹50",  tag:"",             recommended:false, hidden:true },
+    { id:"days_21", duration:"21 Days", price:199, original:299, savings:"Save ₹100", tag:"Most Popular", recommended:true,  hidden:true }
   ];
 
   const planLinks = {
+    "year_1":  "https://payments.cashfree.com/forms/1year999",
     "days_10": "https://payments.cashfree.com/forms/votermaker",
     "days_21": "https://payments.cashfree.com/forms/voterpremium179"
   };
 
   function renderPlans() {
     const container = document.getElementById("plansContainer");
+    const paywallScreen = document.getElementById("paywall-screen");
+    const nyPill = document.getElementById("nyOfferPill");
+    const paywallTitle = document.getElementById("paywallTitle");
+    const paywallSub = document.getElementById("paywallSub");
+
     container.innerHTML = "";
-    planData.forEach((plan, i) => {
+    const visiblePlans = planData.filter(p => !p.hidden);
+    const hasNewYearOffer = visiblePlans.some(p => p.isNewYear);
+
+    if (paywallScreen) paywallScreen.classList.toggle("ny-active", hasNewYearOffer);
+    if (nyPill) nyPill.style.display = hasNewYearOffer ? "inline-flex" : "none";
+    if (paywallTitle) paywallTitle.textContent = hasNewYearOffer ? "New Year Mega Offer" : "Go Premium";
+    if (paywallSub) {
+      paywallSub.textContent = hasNewYearOffer
+        ? "Get a full 1-year subscription at just ₹999 — celebrate 2027 with unlimited access!"
+        : "Select a plan to unlock unlimited access";
+    }
+
+    const defaultSelected = visiblePlans.find(p => p.recommended) || visiblePlans[0];
+
+    visiblePlans.forEach((plan, i) => {
       const div = document.createElement("div");
-      const isSelected = plan.recommended;
-      div.className = `plan-card ${isSelected?'selected':''} ${plan.recommended?'recommended':''}`;
+      const isSelected = defaultSelected && plan.id === defaultSelected.id;
+      div.className = `plan-card ${isSelected ? 'selected' : ''} ${plan.recommended ? 'recommended' : ''} ${plan.isNewYear ? 'ny-plan-card' : ''}`;
       div.onclick = () => selectPlan(plan.id, div);
       div.id = `plan-${plan.id}`;
-      div.style.animationDelay = `${i * 0.08}s`;
       div.style.opacity = '0';
-      div.style.animation = `slideUpFade 0.45s cubic-bezier(0.16,1,0.3,1) ${i*0.08}s forwards`;
-      const tagHtml   = plan.tag   ? `<div class="plan-tag">${plan.tag}</div>` : '';
-      const savHtml   = plan.savings ? `<div class="plan-savings">${plan.savings}</div>` : '';
-      const origHtml  = plan.original > plan.price ? `<span class="plan-original">₹${plan.original}</span>` : '';
-      div.innerHTML = `
-        ${tagHtml}
-        <div class="plan-header">
-          <div class="plan-name"><div class="radio-circle"></div>${plan.duration}</div>
-          <span class="plan-price">₹${plan.price}</span>
-        </div>
-        <div class="plan-details">
-          <span class="plan-months">Full Access</span>
-          <div style="text-align:right;">${origHtml} ${savHtml}</div>
-        </div>`;
+      div.style.animation = `slideUpFade 0.45s cubic-bezier(0.16,1,0.3,1) ${i * 0.08}s forwards`;
+
+      if (plan.isNewYear) {
+        const featuresHtml = (plan.features || [])
+          .map(f => `<li><i class="fas fa-check"></i><span>${f}</span></li>`)
+          .join('');
+        div.innerHTML = `
+          <div class="ny-ribbon"><i class="fas fa-bolt"></i> ${plan.tag || 'New Year Offer'}</div>
+          <div class="ny-card-top">
+            <div class="ny-plan-title-wrap">
+              <div class="radio-circle"></div>
+              <div>
+                <div class="ny-plan-title">${plan.duration}</div>
+                <div class="ny-plan-duration-sub">${plan.subLabel || 'Full Access'}</div>
+              </div>
+            </div>
+            <div class="ny-price-block">
+              <div class="ny-price-main">₹${plan.price}</div>
+              ${plan.original > plan.price ? `<span class="ny-price-orig">₹${plan.original.toLocaleString('en-IN')}</span>` : ''}
+            </div>
+          </div>
+          <div class="ny-badges-row">
+            ${plan.savings ? `<span class="ny-save-badge"><i class="fas fa-tag"></i> ${plan.savings}</span>` : ''}
+            ${plan.perMonth ? `<span class="ny-per-month-badge"><i class="fas fa-calendar-check"></i> ${plan.perMonth}</span>` : ''}
+          </div>
+          ${featuresHtml ? `<ul class="ny-features">${featuresHtml}</ul>` : ''}`;
+      } else {
+        const tagHtml   = plan.tag     ? `<div class="plan-tag">${plan.tag}</div>` : '';
+        const savHtml   = plan.savings ? `<div class="plan-savings">${plan.savings}</div>` : '';
+        const origHtml  = plan.original > plan.price ? `<span class="plan-original">₹${plan.original}</span>` : '';
+        div.innerHTML = `
+          ${tagHtml}
+          <div class="plan-header">
+            <div class="plan-name"><div class="radio-circle"></div>${plan.duration}</div>
+            <span class="plan-price">₹${plan.price}</span>
+          </div>
+          <div class="plan-details">
+            <span class="plan-months">Full Access</span>
+            <div style="text-align:right;">${origHtml} ${savHtml}</div>
+          </div>`;
+      }
+
       container.appendChild(div);
-      if(isSelected) updatePayLink(plan.id);
+      if (isSelected) updatePayLink(plan.id);
     });
   }
 
@@ -2617,8 +2910,21 @@ window.toggleMobileMenu = function() {
     const btn  = document.getElementById("payNowBtn");
     const url  = planLinks[id] || "#";
     const plan = planData.find(p => p.id === id);
+    if (!btn || !plan) return;
     btn.href = url;
-    btn.innerHTML = `Pay ₹${plan.price} &nbsp;<i class="fas fa-arrow-right"></i>`;
+    btn.onclick = (e) => {
+      if (url.includes("YOUR_999_FORM_LINK")) {
+        e.preventDefault();
+        if (typeof window.showToast === "function") {
+          window.showToast("Please add your Cashfree ₹999 payment link in planLinks['year_1']", "error");
+        }
+      }
+    };
+    if (plan.isNewYear) {
+      btn.innerHTML = `<i class="fas fa-bolt"></i>&nbsp; Claim Offer &middot; Pay ₹${plan.price} &nbsp;<i class="fas fa-arrow-right"></i>`;
+    } else {
+      btn.innerHTML = `Pay ₹${plan.price} &nbsp;<i class="fas fa-arrow-right"></i>`;
+    }
   }
 
   window.showToast = (msg, type='info') => {
